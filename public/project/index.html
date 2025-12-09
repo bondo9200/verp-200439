@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Österreichische Post AG - Vereinfachte Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #FFDC00;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFDC00;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Navigation */
+        .nav-bar {
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            padding: 1rem 0;
+            cursor: pointer;
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-item:hover {
+            color: #0078c8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0078c8 0%, #00a8e8 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="50" fill="rgba(255,255,255,0.1)"/><circle cx="800" cy="400" r="80" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0078c8;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            max-width: 1200px;
+            margin: -3rem auto 3rem;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .quick-links-grid {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .quick-link {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .quick-link:hover {
+            background: #f8f8f8;
+            transform: translateY(-3px);
+        }
+
+        .quick-link-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Content Grid */
+        .content-section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .card-link {
+            color: #0078c8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3643;
+            color: white;
+            padding: 3rem 1rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #FFDC00;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #FFDC00;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        /* Cookie Banner */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            z-index: 9999;
+            display: none;
+        }
+
+        .cookie-banner.show {
+            display: block;
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-cookie {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #0078c8;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cookie.accept {
+            background: #0078c8;
+            color: white;
+        }
+
+        .btn-cookie.settings {
+            background: white;
+            color: #0078c8;
+        }
+
+        .btn-cookie:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-bar {
+                display: none;
+            }
+
+            .nav-content {
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .quick-links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cookie-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">📮</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Sendungsnummer oder Suchbegriff">
+            </div>
+            <div class="header-icons">
+                <button class="icon-btn" title="Profil">👤</button>
+                <button class="icon-btn" title="Warenkorb">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-content">
+            <div class="nav-item">Versenden</div>
+            <div class="nav-item">Empfangen</div>
+            <div class="nav-item">Services</div>
+            <div class="nav-item">Filialen</div>
+            <div class="nav-item">Business Lösungen</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Immer da und dem Christkind ganz nah</h1>
+            <p>Die Post wird zum Team Christkind. Als offizielle Logistikpartnerin sorgen wir dafür, dass alle Geschenke rechtzeitig ankommen.</p>
+            <a href="#" class="btn-primary">Jetzt mehr erfahren →</a>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="quick-links-grid">
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">📦</div>
+                <div>AllesPost</div>
+            </a>
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">🚚</div>
+                <div>Abholservice</div>
+            </a>
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">🏷️</div>
+                <div>Paketmarke</div>
+            </a>
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">🏖️</div>
+                <div>Urlaubsfach</div>
+            </a>
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">📧</div>
+                <div>E-Brief</div>
+            </a>
+            <a href="#" class="quick-link">
+                <div class="quick-link-icon">🌐</div>
+                <div>Alle Services</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content-section">
+        <h2 class="section-title">Die Post für Sie</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-image">🎁</div>
+                <div class="card-content">
+                    <h3 class="card-title">-20% auf Paketmarken!</h3>
+                    <p class="card-text">Mit der Paketmarke bereiten Sie Ihre Weihnachts-Pakete ganz einfach und bequem für den Versand vor.</p>
+                    <a href="#" class="card-link">Jetzt erstellen →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📱</div>
+                <div class="card-content">
+                    <h3 class="card-title">Der schnellste Weg zu deinem Paket</h3>
+                    <p class="card-text">Im Post Account stehen vier praktische und kostenlose Empfangsmöglichkeiten zur Auswahl.</p>
+                    <a href="#" class="card-link">Jetzt einrichten →</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">📮</div>
+                <div class="card-content">
+                    <h3 class="card-title">Post App downloaden</h3>
+                    <p class="card-text">Immer den Überblick über Ihre Sendungen behalten und damit Wege, Zeit und Nerven sparen.</p>
+                    <a href="#" class="card-link">Jetzt downloaden →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li><a href="tel:+43800010100">Hotline: +43 800 010 100</a></li>
+                    <li><a href="#">Kontaktformular</a></li>
+                    <li style="margin-top: 1rem;">
+                        <span style="font-size: 1.5rem;">
+                            <a href="#">📘</a>
+                            <a href="#">📺</a>
+                            <a href="#">💼</a>
+                            <a href="#">📷</a>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#">Post Express</a></li>
+                    <li><a href="#">Versenden</a></li>
+                    <li><a href="#">Empfangen</a></li>
+                    <li><a href="#">Tarifrechner</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Unternehmen</h3>
+                <ul>
+                    <li><a href="#">Impressum</a></li>
+                    <li><a href="#">Datenschutz</a></li>
+                    <li><a href="#">AGB</a></li>
+                    <li><a href="#">Karriere</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Österreichische Post AG
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner show" id="cookieBanner">
+        <div class="cookie-content">
+            <div>
+                <strong>🍪 Datenschutz-Präferenz</strong>
+                <p>Wir verwenden Cookies, um Ihnen ein optimales Weberlebnis zu bieten.</p>
+            </div>
+            <div class="cookie-buttons">
+                <button class="btn-cookie settings" onclick="document.getElementById('cookieBanner').classList.remove('show')">Einstellungen</button>
+                <button class="btn-cookie accept" onclick="document.getElementById('cookieBanner').classList.remove('show')">Alle akzeptieren</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple interactivity
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                alert('Navigation zu: ' + item.textContent);
+            });
+        });
+
+        // Scroll effect for header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('.header');
+
+            if (currentScroll > lastScroll && currentScroll > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
